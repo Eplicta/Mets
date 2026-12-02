@@ -235,10 +235,21 @@ public class Renderer
             modsmods.AppendChild(modsorigininfo);
 
             //Allowed values: place, publisher, dateIssued, dateCreated, dateCaptured, dateValid, dateModified, copyrightDate, dateOther, edition, issuance, frequency
-            var modsDateIssued = doc.CreateElement("mods", "dateIssued", ModsNs);
-            modsDateIssued.SetAttribute("encoding", "w3cdtf");
-            modsDateIssued.InnerText = ToIso8601Utc(_metsData.Mods.DateIssued);
-            modsorigininfo.AppendChild(modsDateIssued);
+            if (_metsData.Mods.DateIssued != null)
+            {
+                var modsDateIssued = doc.CreateElement("mods", "dateIssued", ModsNs);
+                modsDateIssued.SetAttribute("encoding", "w3cdtf");
+                modsDateIssued.InnerText = ToIso8601Utc(_metsData.Mods.DateIssued.Value);
+                modsorigininfo.AppendChild(modsDateIssued);
+            }
+
+            if (_metsData.Mods.DateCaptured != null)
+            {
+                var modsDateCaptured = doc.CreateElement("mods", "dateCaptured", ModsNs);
+                modsDateCaptured.SetAttribute("encoding", "w3cdtf");
+                modsDateCaptured.InnerText = ToIso8601Utc(_metsData.Mods.DateCaptured.Value);
+                modsorigininfo.AppendChild(modsDateCaptured);
+            }
 
             if (!string.IsNullOrEmpty(_metsData.Mods.Publisher))
             {
@@ -255,6 +266,8 @@ public class Renderer
                 place.AppendChild(placeTerm);
                 modsorigininfo.AppendChild(place);
             }
+
+            if (!modsorigininfo.HasChildNodes) modsmods.RemoveChild(modsorigininfo);
 
             if (!string.IsNullOrEmpty(_metsData.Mods.AccessCondition))
             {

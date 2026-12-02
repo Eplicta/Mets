@@ -50,6 +50,11 @@ await using var file = File.Create("C:\\mets-archive.zip");
 renderer.WriteArchive(file, ArchiveFormat.Zip, null, true, MetsSchema.Default);
 ```
 
+`ModsSectionData.DateIssued` and `ModsSectionData.DateCaptured` are optional. Each one that is set is written in
+`originInfo` as a UTC instant in `w3cdtf`, and `originInfo` is left out when nothing would go in it. Leave `DateIssued`
+out when the publish date is not known and set `DateCaptured` to when the resource was collected. FGS-PUBL 1.0 accepts
+that; FGS-PUBL 1.1 requires `dateIssued`.
+
 ## Validator
 Inject *IMetsValidatorService* and use it
 
