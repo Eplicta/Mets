@@ -53,7 +53,8 @@ renderer.WriteArchive(file, ArchiveFormat.Zip, null, true, MetsSchema.Default);
 `ModsSectionData.DateIssued` and `ModsSectionData.DateCaptured` are optional. Each one that is set is written in
 `originInfo` as a UTC instant in `w3cdtf`, and `originInfo` is left out when nothing would go in it. Leave `DateIssued`
 out when the publish date is not known and set `DateCaptured` to when the resource was collected. FGS-PUBL 1.0 accepts
-that; FGS-PUBL 1.1 requires `dateIssued`.
+that; FGS-PUBL 1.1 requires `dateIssued`. A local time is written as its UTC instant and an unspecified kind is taken to
+be UTC. A `DateIssued` that is never set is left out, where earlier versions wrote `0001-01-01T00:00:00Z`.
 
 ## Validator
 Inject *IMetsValidatorService* and use it
