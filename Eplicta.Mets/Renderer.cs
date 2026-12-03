@@ -25,6 +25,7 @@ public class Renderer
     private const string Xsi = "http://www.w3.org/2001/XMLSchema-instance";
     private const string Ext = "ExtensionMETS";
     private const string Iso8601UtcFormat = "yyyy-MM-ddTHH:mm:ss'Z'";
+    private const string DateEncoding = "w3cdtf";
 
     public Renderer(MetsData metsData)
     {
@@ -99,6 +100,16 @@ public class Renderer
     {
         var utc = value.Kind == DateTimeKind.Local ? value.ToUniversalTime() : value;
         return utc.ToString(Iso8601UtcFormat, CultureInfo.InvariantCulture);
+    }
+
+    private static void AppendDate(XmlDocument doc, XmlElement originInfo, string name, DateTime? value)
+    {
+        if (value == null) return;
+
+        var date = doc.CreateElement("mods", name, ModsNs);
+        date.SetAttribute("encoding", DateEncoding);
+        date.InnerText = ToIso8601Utc(value.Value);
+        originInfo.AppendChild(date);
     }
 
     private void ModsRenderer(XmlDocument doc, XmlElement root, DateTime now, MetsSchema schema)
@@ -235,10 +246,8 @@ public class Renderer
             modsmods.AppendChild(modsorigininfo);
 
             //Allowed values: place, publisher, dateIssued, dateCreated, dateCaptured, dateValid, dateModified, copyrightDate, dateOther, edition, issuance, frequency
-            var modsDateIssued = doc.CreateElement("mods", "dateIssued", ModsNs);
-            modsDateIssued.SetAttribute("encoding", "w3cdtf");
-            modsDateIssued.InnerText = ToIso8601Utc(_metsData.Mods.DateIssued);
-            modsorigininfo.AppendChild(modsDateIssued);
+            AppendDate(doc, modsorigininfo, "dateIssued", _metsData.Mods.DateIssued);
+            AppendDate(doc, modsorigininfo, "dateCaptured", _metsData.Mods.DateCaptured);
 
             if (!string.IsNullOrEmpty(_metsData.Mods.Publisher))
             {
@@ -255,6 +264,8 @@ public class Renderer
                 place.AppendChild(placeTerm);
                 modsorigininfo.AppendChild(place);
             }
+
+            if (!modsorigininfo.HasChildNodes) modsmods.RemoveChild(modsorigininfo);
 
             if (!string.IsNullOrEmpty(_metsData.Mods.AccessCondition))
             {

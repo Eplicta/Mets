@@ -166,7 +166,18 @@ public record MetsData
         public string Xmlns { get; set; }
         public string Identifier { get; set; }
         public Uri Url { get; set; }
-        public DateTime DateIssued { get; set; }
+
+        /// <summary>
+        /// When the resource was published, rendered as mods:dateIssued. Null leaves the element out, for a resource
+        /// whose publish date is not known.
+        /// </summary>
+        public DateTime? DateIssued { get; set; }
+
+        /// <summary>
+        /// When the resource was collected, rendered as mods:dateCaptured. Null leaves the element out.
+        /// </summary>
+        public DateTime? DateCaptured { get; set; }
+
         public string AccessCondition { get; set; }
         public string ModsTitle { get; set; }
         public Uri Uri { get; set; }

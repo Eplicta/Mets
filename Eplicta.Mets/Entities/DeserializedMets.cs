@@ -122,6 +122,9 @@ public record DeserializedMets
                     {
                         [XmlElement(ElementName = "dateIssued", Namespace = "http://www.loc.gov/mods/v3")]
                         public DateIssuedElement DateIssued { get; set; }
+
+                        [XmlElement(ElementName = "dateCaptured", Namespace = "http://www.loc.gov/mods/v3")]
+                        public DateCapturedElement DateCaptured { get; set; }
                     }
 
                     public record TitleInfoElement
@@ -140,6 +143,12 @@ public record DeserializedMets
                     }
 
                     public record DateIssuedElement : XmlValueElement<DateTime>
+                    {
+                        [XmlAttribute("encoding")]
+                        public string Encoding { get; set; }
+                    }
+
+                    public record DateCapturedElement : XmlValueElement<DateTime>
                     {
                         [XmlAttribute("encoding")]
                         public string Encoding { get; set; }
